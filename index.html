@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="ListaFácil: lista de compras interativa." />
+  <title>ListaFácil — Minha lista de compras</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="assets/js/script.js" defer></script>
+</head>
+
+<body>
+  <main class="aplicativo">
+    <header class="cabecalho">
+      <div class="marca" aria-hidden="true">✓</div>
+      <div>
+        <p class="rotulo">PRÁTICA AVALIATIVA 5</p>
+        <h1>ListaFácil</h1>
+        <p class="subtitulo">Sua lista de compras, organizada em um só lugar.</p>
+      </div>
+    </header>
+
+    <section class="painel" aria-labelledby="titulo-adicionar">
+      <h2 id="titulo-adicionar">Adicionar produto</h2>
+      <form id="form-item" novalidate>
+        <label for="nome-item">Nome do produto</label>
+        <div class="linha-formulario">
+          <input id="nome-item" name="nome" type="text" maxlength="60" placeholder="Ex.: Açúcar" autocomplete="off" />
+          <button type="submit" class="botao-primario">Adicionar</button>
+        </div>
+      </form>
+      <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="painel" aria-labelledby="titulo-lista">
+      <div class="topo-lista">
+        <div>
+          <h2 id="titulo-lista">Minha lista</h2>
+          <p class="descricao">Clique em Marcar quando comprar um produto.</p>
+        </div>
+      </div>
+      <ul id="lista-itens" class="lista" aria-label="Produtos da lista de compras"></ul>
+      <div class="resumo">
+        <span>Produtos: <strong id="total-itens">0</strong></span>
+        <span>Comprados: <strong id="itens-comprados">0</strong></span>
+      </div>
+    </section>
+
+    <footer class="rodape">DIW · HTML e CSS fornecidos · Implemente somente assets/js/script.js</footer>
+  </main>
+</body>
+
+</html>
