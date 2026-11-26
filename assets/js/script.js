@@ -133,6 +133,8 @@ function salvarItens() {
 
   // TODO: Implementar o armazenamento dos produtos.
 
+  localStorage.setItem("itens", JSON.stringify(item));
+
 }
 
 /** Recupera os produtos armazenados, quando existirem. */
