@@ -45,6 +45,17 @@ function criarElementoItem(item) {
 
   // TODO: Preencher as informações visuais do produto.
 
+  const nome = li.querySelector(".item__nome");
+  const botao = li.querySelector(".item__acao");
+
+  nome.textContent = item.nome;
+  botao.textContent = item.comprado ? "Desmarcar" : "Comprar";
+
+  if (item.comprado) {
+
+    li.classList.add("item--comprado");
+  }
+
   return li;
 }
 
@@ -54,6 +65,12 @@ function renderizarItens() {
 
   // TODO: Renderizar os produtos na lista.
 
+  itens.forEach(item => {
+    const elemento = criarElementoItem(item);
+    listaItens.appendChild(elemento);
+
+  });
+
   atualizarResumo();
 }
 
@@ -62,9 +79,31 @@ function renderizarItens() {
  * @param {string} nome - Nome informado pelo usuário.
  * @returns {boolean} Indica se o cadastro foi realizado.
  */
-function adicionarItem(nome) {\
+function adicionarItem(nome) {
 
   // TODO: Implementar o cadastro de produtos.
+
+  if (nome.trim() === "") {
+
+    mensagem.textContent = "Digite o nome do produto";
+    return false;
+  }
+
+  const novoItem = {
+    id: proximoId,
+    nome: nome,
+    comprado: false
+  };
+
+  itens.push(novoItem);
+  proximoId++;
+
+  mensagem.textContent = "Produto Cadastrado";
+
+  salvarItens();
+  renderizarItens();
+
+  return true;
 
 }
 
@@ -75,6 +114,17 @@ function adicionarItem(nome) {\
 function alternarComprado(id) {
 
   // TODO: Implementar a alteração do estado de compra.
+
+  const item = itens.find(item => item.id === id);
+
+  if (!item) {
+    return;
+  }
+
+  item.comprado = !item.comprado;
+
+  salvarItens();
+  renderizarItens();
 
 }
 
