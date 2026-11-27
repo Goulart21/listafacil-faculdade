@@ -38,6 +38,9 @@ function atualizarProximoId() {
 function criarElementoItem(item) {
   const li = document.createElement("li");
   li.className = "item";
+
+  li.dataset.id = item.id;
+  
   li.innerHTML = `
     <span class="item__nome"></span>
     <button type="button" class="item__acao"></button>
