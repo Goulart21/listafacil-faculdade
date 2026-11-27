@@ -133,7 +133,7 @@ function salvarItens() {
 
   // TODO: Implementar o armazenamento dos produtos.
 
-  localStorage.setItem("itens", JSON.stringify(item));
+  localStorage.setItem("itens", JSON.stringify(itens));
 
 }
 
@@ -141,6 +141,12 @@ function salvarItens() {
 function carregarItens() {
 
   // TODO: Implementar a recuperação dos produtos armazenados.
+
+  const dadosSalvos = localStorage.getItem("itens");
+
+  if (dadosSalvos !== null) {
+    itens = JSON.parse(dadosSalvos);
+  }
 
 }
 
@@ -150,11 +156,28 @@ window.addEventListener("load", () => {
 
     /// TODO: Tratar o envio do formulário.
 
+    const nome = campoNome.value
+
+    if (adicionarItem(nome)) {
+      campoNome.value = "";
+    }
+
   });
 
   listaItens.addEventListener("click", (evento) => {
 
     // TODO: Tratar os cliques nos botões da lista.
+
+    const botao = evento.target.closest(".item__acao");
+
+    if (!botao) {
+      return;
+    }
+
+    const li = botao.closest(".item");
+    const id = Number(li.dataset.id);
+
+    alternarComprado(id);
 
   });
 
